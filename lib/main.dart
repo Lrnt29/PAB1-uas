@@ -1,16 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import 'providers/auth_provider.dart';
 
 void main() {
-  runApp(const MainApp());
+  runApp(const DisCaferyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class DisCaferyApp extends StatelessWidget {
+  const DisCaferyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: Scaffold(body: Center(child: Text('Hello World!'))),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => AuthProvider()),
+      ],
+      child: MaterialApp(
+        title: 'DisCafery',
+        debugShowCheckedModeBanner: false,
+        home: const ),
     );
   }
 }
