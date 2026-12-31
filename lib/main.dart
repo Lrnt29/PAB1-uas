@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
+import 'screen/home_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
   runApp(const DisCaferyApp());
@@ -13,13 +15,13 @@ class DisCaferyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MultiProvider(
-      providers: [
-        ChangeNotifierProvider(create: (_) => AuthProvider()),
-      ],
+      providers: [ChangeNotifierProvider(create: (_) => AuthProvider())],
       child: MaterialApp(
         title: 'DisCafery',
         debugShowCheckedModeBanner: false,
-        home: const ),
+        theme: AppTheme.lightTheme,
+        home: const Scaffold(body: SafeArea(child: HomeScreen())),
+      ),
     );
   }
 }
