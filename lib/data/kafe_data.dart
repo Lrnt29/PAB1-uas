@@ -21,7 +21,7 @@ const List<Kafe> daftarKafe = [
     id: 'cafe-2',
     nama: 'Teras Perintis',
     galeri: [
-      'assets/images/cafe_2_1',
+      'assets/images/cafe_2_1.jpg',
       'assets/images/cafe_2_2.jpg',
       'assets/images/cafe_2_3.jpg',
     ],
@@ -57,7 +57,8 @@ const List<Kafe> daftarKafe = [
       'assets/images/cafe_4_2.webp',
       'assets/images/cafe_4_3.webp',
     ],
-    alamat: 'Lorong Mufakat, Jl. Demang Lebar Daun, Kec. Ilir Barat I, Palembang',
+    alamat:
+        'Lorong Mufakat, Jl. Demang Lebar Daun, Kec. Ilir Barat I, Palembang',
     deskripsi: 'Kedai kopi 24 jam dengan area outdoor luas dan berangin. Ada lapangan padel, dan pempeknya jadi favorit pengunjung.',
     rating: 4.9,
     jarakKm: 4.3,
