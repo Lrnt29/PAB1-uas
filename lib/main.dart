@@ -1,26 +1,32 @@
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import 'providers/auth_provider.dart';
 import 'screen/login_screen.dart';
+import 'theme/app_theme.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(
-      create: (_) => AuthProvider(),
-      child: const MainApp(),
-    ),
-  );
+  runApp(const DisCaferyApp());
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class DisCaferyApp extends StatelessWidget {
+  const DisCaferyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: LoginScreen(),
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (_) => AuthProvider(),
+        ),
+      ],
+      child: MaterialApp(
+        title: 'DisCafery',
+        debugShowCheckedModeBanner: false,
+        theme: AppTheme.lightTheme,
+        home: LoginScreen(),
+      ),
     );
   }
 }
